@@ -169,4 +169,31 @@
     search.addEventListener('input', function () { render(search.value); });
     render('');
   }
+
+  // Mobile hamburger menu (Docs / Donate / Support / Premium etc.)
+  var navToggle = document.querySelector('.nav-toggle');
+  var navLinks = document.getElementById('siteLinks');
+  if (navToggle && navLinks) {
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMenu(!navLinks.classList.contains('open'));
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('click', function (e) {
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
+    });
+    matchMedia('(min-width: 1021px)').addEventListener('change', function (e) {
+      if (e.matches) setMenu(false);
+    });
+  }
 })();
