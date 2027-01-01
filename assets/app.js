@@ -65,6 +65,7 @@
         });
         var up=document.querySelector('[data-stat-uptime]');
         if(up){ if(fresh&&d.uptime>0){var h=Math.floor(d.uptime/3600),m=Math.floor(d.uptime%3600/60);up.textContent=h+'h '+m+'m';}else up.textContent='—'; }
+        if(fresh&&d.support) showSupport(d.support.name,d.support.members,d.support.online,d.support.icon);
         var upd=document.getElementById('statsUpdated');
         if(upd&&fresh) upd.textContent='Last updated '+new Date(d.updated).toLocaleTimeString()+' · live from the bot';
         function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -74,6 +75,28 @@
         if(pr&&fresh&&Array.isArray(d.people)) pr.innerHTML=d.people.slice(0,40).concat(d.people.slice(0,40)).map(function(u){return '<div class="person-chip">'+(u.avatar?'<img loading="lazy" src="'+esc(u.avatar)+'" alt="">':'')+'<b>'+esc(u.name)+'</b><small>Level '+Number(u.level||0)+'</small></div>'}).join('');
       }).catch(function () {});
   }
+  // Support server: live member/online counts from Discord's public invite API
+  // (stats.json "support" field wins when the bot provides it). No fake numbers.
+  function showSupport(name, members, online, icon) {
+    var n=document.getElementById('supportName'), m=document.getElementById('supportMembers'),
+        o=document.getElementById('supportOnline'), i=document.getElementById('supportIcon');
+    if(n&&name) n.textContent=name;
+    if(m) m.textContent=(typeof members==='number'&&members>0)?compact(members):'—';
+    if(m&&members>0) m.title=exact(members)+' members';
+    if(o) o.textContent=(typeof online==='number'&&online>=0)?compact(online):'—';
+    if(o&&online>=0) o.title=exact(online)+' online now';
+    if(i&&icon) i.src=icon;
+  }
+  function loadSupport() {
+    fetch('https://discord.com/api/v10/invites/DDa43X24sY?with_counts=true', {cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(d){
+        if(!d||!d.guild) return;
+        var icon=d.guild.icon?('https://cdn.discordapp.com/icons/'+d.guild.id+'/'+d.guild.icon+'.png?size=128'):null;
+        showSupport(d.guild.name, d.approximate_member_count, d.approximate_presence_count, icon);
+      }).catch(function(){});
+  }
+  loadSupport(); setInterval(loadSupport, 120000);
   loadStats(); setInterval(loadStats, 60000);
 
   // Top servers / top users marquee: pause on hover/touch, drag or scroll to scrub manually.

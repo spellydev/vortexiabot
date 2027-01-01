@@ -386,3 +386,15 @@ main,section,header,footer{width:100%;max-width:100%}
  header .links .btn{padding:10px 13px;font-size:13.5px}
  .nav-toggle{width:44px;height:44px;margin-left:8px}
 }
+
+.support-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:22px;padding:22px;border:1px solid rgba(255,170,60,.3);border-radius:22px;background:linear-gradient(140deg,rgba(255,138,0,.16),rgba(255,255,255,.03))}
+.support-main{display:flex;align-items:center;gap:16px;flex:1 1 300px;min-width:0}
+.support-main img{width:72px;height:72px;border-radius:20px;object-fit:cover;border:2px solid rgba(255,210,63,.7);background:#241407}
+.support-main h3{margin:2px 0 4px;font-size:24px}
+.support-sub{color:var(--muted,#cdb49b);margin:0}
+.support-nums{display:flex;gap:14px}
+.support-nums div{background:rgba(0,0,0,.28);border:1px solid rgba(255,170,60,.22);border-radius:16px;padding:12px 20px;text-align:center;min-width:110px}
+.support-nums strong{display:block;font-size:30px;line-height:1.1}
+.support-nums span{color:var(--muted,#cdb49b);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.support-nums .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3ddc84;margin-right:7px;vertical-align:middle}
+@media(max-width:640px){.support-card{padding:18px}.support-nums{width:100%}.support-nums div{flex:1}.support-card .btn{width:100%;text-align:center}}
