@@ -27,15 +27,18 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
-  // Live stats from /stats.json (real bot data), static fallback stays if offline
-  fetch('/stats.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d) return;
-      document.querySelectorAll('[data-stat]').forEach(function (el) {
-        var v = d[el.dataset.stat];
-        if (typeof v === 'number' && v > 0) el.textContent = v.toLocaleString('en-US');
-      });
-    }).catch(function () {});
+  // True live stats only: bot pushes /stats.json from real guild cache. No hardcoded fallback.
+  function loadStats() {
+    fetch('/stats.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var fresh = d && typeof d.updated === 'number' && (Date.now() - d.updated) < 3600000;
+        document.querySelectorAll('[data-stat]').forEach(function (el) {
+          var v = fresh ? d[el.dataset.stat] : null;
+          el.textContent = (typeof v === 'number' && v > 0) ? v.toLocaleString('en-US') : '—';
+        });
+      }).catch(function () {});
+  }
+  loadStats(); setInterval(loadStats, 60000);
 
   // Copy helper with feedback
   function copyText(text, el, doneLabel) {
