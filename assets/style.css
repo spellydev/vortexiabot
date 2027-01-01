@@ -328,3 +328,30 @@ section{padding:clamp(44px,6vw,84px) 0}
 }
 
 .showcase-row{display:flex;gap:12px;overflow:hidden;animation:marquee 60s linear infinite;width:max-content;max-width:none}.showcase-row:hover{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.guild-chip,.person-chip{flex:0 0 auto}
+
+/* === structure fix: full-width mobile, no narrow-left layout === */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{position:relative}
+main,section,header,footer{width:100%;max-width:100%}
+.wrap{width:100%;max-width:1200px;margin-inline:auto}
+.stats-board .wrap{overflow:hidden}
+.showcase-row{max-width:none}
+.proof>div>span{display:block;color:var(--faint);font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.proof div strong span,.stat-card strong span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+.proof div strong em{font-size:.7em;vertical-align:.18em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:1020px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ .wrap{padding-inline:20px}
+ .hero-grid,.showcase,.bento,.grid,.step-grid{grid-template-columns:minmax(0,1fr);width:100%}
+ .proof{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center}
+ .proof div strong{font-size:clamp(19px,5.4vw,26px);white-space:nowrap}
+ .proof>div>span{font-size:10.5px;letter-spacing:.02em}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat-card{min-width:0}.stat-card strong{font-size:clamp(24px,7vw,30px);white-space:nowrap}
+ .stat-card>span{font-size:11px}
+ .cta-row{width:100%}.cta-row .btn{flex:1 1 0;min-width:0;padding-inline:12px}
+ .pizza-stage{width:min(88vw,360px)}
+ .nav-inner{width:100%}
+ .links a[href="commands/"]{display:none}
+}
