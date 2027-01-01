@@ -327,7 +327,7 @@ section{padding:clamp(44px,6vw,84px) 0}
  .showcase{gap:20px;margin-bottom:44px}
 }
 
-.showcase-row{display:flex;gap:12px;overflow:hidden;animation:marquee 60s linear infinite;width:max-content;max-width:none}.showcase-row:hover{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.guild-chip,.person-chip{flex:0 0 auto}
+.showcase-row{display:flex;gap:12px;overflow:hidden;animation:marquee 60s linear infinite;width:max-content;max-width:none}.showcase-row:hover,.showcase-row:active,.showcase-row:focus-within,.showcase-row.is-paused{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.guild-chip,.person-chip{flex:0 0 auto}
 
 /* === structure fix: full-width mobile, no narrow-left layout === */
 html,body{width:100%;max-width:100%;overflow-x:clip}
@@ -355,3 +355,5 @@ main,section,header,footer{width:100%;max-width:100%}
  .nav-inner{width:100%}
  .links a[href="commands/"]{display:none}
 }
+
+.showcase-row{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}.showcase-row:active{cursor:grabbing}.showcase-row img{-webkit-user-drag:none;pointer-events:none}

@@ -49,6 +49,48 @@
   }
   loadStats(); setInterval(loadStats, 60000);
 
+  // Top servers / top users marquee: pause on hover/touch, drag or scroll to scrub manually.
+  document.querySelectorAll('.showcase-row').forEach(function (row) {
+    row.setAttribute('tabindex', '0');
+    row.title = 'Drag to scroll';
+    var anim = null, dragging = false, startX = 0, startTime = 0;
+    function getAnim() {
+      if (!anim || anim.playState === 'idle') anim = row.getAnimations().filter(function (a) { return a.animationName === 'marquee'; })[0] || row.getAnimations()[0] || null;
+      return anim;
+    }
+    function scrubBy(dx) {
+      var a = getAnim(); if (!a || !a.effect) return;
+      var dur = a.effect.getTiming().duration || 60000;
+      var loop = row.scrollWidth / 2; if (!loop) return;
+      var t = (startTime - dx / loop * dur) % dur; if (t < 0) t += dur;
+      a.currentTime = t;
+    }
+    function pause() { row.classList.add('is-paused'); var a = getAnim(); if (a) a.pause(); }
+    function resume() { if (dragging) return; row.classList.remove('is-paused'); var a = getAnim(); if (a) a.play(); }
+    row.addEventListener('pointerdown', function (e) {
+      dragging = true; startX = e.clientX;
+      var a = getAnim(); startTime = a ? (a.currentTime || 0) : 0;
+      pause();
+      try { row.setPointerCapture(e.pointerId); } catch (_) {}
+    }, { passive: true });
+    row.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      scrubBy(e.clientX - startX);
+    }, { passive: true });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      row.addEventListener(ev, function () { dragging = false; resume(); }, { passive: true });
+    });
+    row.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        var a = getAnim(); startTime = a ? (a.currentTime || 0) : 0;
+        pause(); scrubBy(-e.deltaX);
+        clearTimeout(row._wheelT); row._wheelT = setTimeout(resume, 1200);
+      }
+    }, { passive: false });
+    ['mouseenter', 'focusin'].forEach(function (ev) { row.addEventListener(ev, pause, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { row.addEventListener(ev, resume, { passive: true }); });
+  });
   // Copy helper with feedback
   function copyText(text, el, doneLabel) {
     function done() {
