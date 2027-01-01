@@ -27,14 +27,41 @@
   }, { threshold: 0.4 });
   document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
+  // Compact display for large stats (20,565 -> 20.6K); exact value stays in tooltip/aria-label.
+  function compact(n) {
+    var abs = Math.abs(n);
+    if (abs < 1000) return String(Math.round(n));
+    var units = [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
+    for (var i = 0; i < units.length; i++) {
+      if (abs >= units[i][0]) {
+        var v = n / units[i][0];
+        var r = Math.abs(v) >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+        if (Math.abs(r) >= 1000 && i > 0) { r = Math.round(r / 100) / 10; return r.toString().replace(/\.0$/, '') + units[i - 1][1]; }
+        return r.toString().replace(/\.0$/, '') + units[i][1];
+      }
+    }
+    return String(n);
+  }
+  function exact(n) { return Number(n).toLocaleString('en-US'); }
+
   // True live stats only: bot pushes /stats.json from real guild cache. No hardcoded fallback.
   function loadStats() {
     fetch('/stats.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         var fresh = d && typeof d.updated === 'number' && (Date.now() - d.updated) < 86400000;
         document.querySelectorAll('[data-stat]').forEach(function (el) {
-          var v = fresh ? d[el.dataset.stat] : null;
-          el.textContent = (typeof v === 'number' && v > 0) ? v.toLocaleString('en-US') : '—';
+          var key = el.dataset.stat;
+          var v = fresh ? d[key] : null;
+          if (typeof v === 'number' && v > 0) {
+            // Ping stays exact; large counts show compact K/M with accurate tooltip.
+            el.textContent = key === 'ping' ? exact(v) : compact(v);
+            el.title = exact(v) + (key === 'ping' ? ' ms' : ' ' + key);
+            el.setAttribute('aria-label', exact(v) + ' ' + key);
+          } else {
+            el.textContent = '—';
+            el.removeAttribute('title');
+            el.removeAttribute('aria-label');
+          }
         });
         var up=document.querySelector('[data-stat-uptime]');
         if(up){ if(fresh&&d.uptime>0){var h=Math.floor(d.uptime/3600),m=Math.floor(d.uptime%3600/60);up.textContent=h+'h '+m+'m';}else up.textContent='—'; }
@@ -42,7 +69,7 @@
         if(upd&&fresh) upd.textContent='Last updated '+new Date(d.updated).toLocaleTimeString()+' · live from the bot';
         function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
         var gr=document.getElementById('guildRow');
-        if(gr&&fresh&&Array.isArray(d.guilds)) gr.innerHTML=d.guilds.slice(0,40).concat(d.guilds.slice(0,40)).map(function(g){return '<div class="guild-chip">'+(g.icon?'<img loading="lazy" src="'+esc(g.icon)+'" alt="">':'')+'<b>'+esc(g.name)+'</b><small>'+Number(g.members||0).toLocaleString()+' members</small></div>'}).join('');
+        if(gr&&fresh&&Array.isArray(d.guilds)) gr.innerHTML=d.guilds.slice(0,40).concat(d.guilds.slice(0,40)).map(function(g){var m=Number(g.members||0);return '<div class="guild-chip" title="'+esc(g.name)+' — '+exact(m)+' members">'+(g.icon?'<img loading="lazy" src="'+esc(g.icon)+'" alt="">':'')+'<b>'+esc(g.name)+'</b><small title="'+exact(m)+' members">'+compact(m)+' members</small></div>'}).join('');
         var pr=document.getElementById('peopleRow');
         if(pr&&fresh&&Array.isArray(d.people)) pr.innerHTML=d.people.slice(0,40).concat(d.people.slice(0,40)).map(function(u){return '<div class="person-chip">'+(u.avatar?'<img loading="lazy" src="'+esc(u.avatar)+'" alt="">':'')+'<b>'+esc(u.name)+'</b><small>Level '+Number(u.level||0)+'</small></div>'}).join('');
       }).catch(function () {});
