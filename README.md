@@ -1,9 +1,4 @@
-# Vortexia Website
-
-Static website project for Vortexia Bot.
-
-- Website: https://vortexia.top/
-- Command library: https://vortexia.top/commands/
-- Documentation: https://docs.vortexia.top/
-
-The Discord bot and website are separate projects. This repository contains only the static website.
+# Vortexia Website v2 (v5.7.13)
+Static site for vortexia.top (repo: spellydev/vortexiabot). Homepage, /setup (setup guide), /commands, /privacy, /terms.
+No web dashboard and no website login — Vortexia is set up inside Discord with /setup and /help.
+Claims fixed: 90+ commands, core free / Premium optional, least-permission.
