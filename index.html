@@ -1,81 +1,256 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vortexia — Free All-in-One Discord Bot | Anti-Nuke, Automod, Music, Tickets</title><meta name="description" content="Vortexia is a free all-in-one Discord bot: anti-nuke, automod, music, tickets, giveaways, levels, economy and AI. 90+ commands, 104 servers. Core features free, Premium optional.">
-<link rel="canonical" href="https://vortexia.top/"><link rel="icon" href="">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortexia — The All-in-One Discord Bot, Served Hot</title>
+<meta name="description" content="Vortexia protects and powers your Discord server: anti-nuke, automod, music, tickets, giveaways, levels, economy, Minecraft tools and AI. 90+ commands, core features free. Start with /help.">
+<link rel="canonical" href="https://vortexia.top/">
 <meta name="theme-color" content="#0a0a0c">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Vortexia">
-<meta property="og:title" content="Vortexia — Free All-in-One Discord Bot | Anti-Nuke, Automod, Music, Tickets"><meta property="og:description" content="Vortexia is a free all-in-one Discord bot: anti-nuke, automod, music, tickets, giveaways, levels, economy and AI. 90+ commands, 104 servers. Core features free, Premium optional.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vortexia">
+<meta property="og:title" content="Vortexia — The All-in-One Discord Bot, Served Hot">
+<meta property="og:description" content="Anti-nuke, automod, music, tickets, giveaways, levels, economy & AI in one bot. 90+ commands. Core free, Premium optional.">
+<meta property="og:image" content="https://vortexia.top/og-image.png">
 <meta property="og:url" content="https://vortexia.top/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vortexia", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Discord", "softwareVersion": "5.7.13", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Core features free, Premium optional"}, "url": "https://vortexia.top/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Vortexia free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Core features are free \u2014 anti-nuke, automod, music, tickets, giveaways, levels and economy. Premium is optional and only adds extras like No-Prefix commands and XP & economy boosts."}}, {"@type": "Question", "name": "How do I set up Vortexia?", "acceptedAnswer": {"@type": "Answer", "text": "Add Vortexia to your server, then run /setup in Discord. It shows a checklist of what is ready and the exact command to fix each item. Run /help to browse all 90+ commands."}}, {"@type": "Question", "name": "Is there a web dashboard or login?", "acceptedAnswer": {"@type": "Answer", "text": "No. Vortexia has no dashboard and no website login \u2014 everything is set up inside Discord with /setup and /help. We never ask for your Discord password."}}, {"@type": "Question", "name": "Does Vortexia need Administrator permission?", "acceptedAnswer": {"@type": "Answer", "text": "No. Vortexia only asks for the permissions each feature needs. You can review and adjust them when adding the bot."}}, {"@type": "Question", "name": "What does Premium add?", "acceptedAnswer": {"@type": "Answer", "text": "Premium adds No-Prefix commands, XP & economy boosts, a Bot Profile and the Premium Card. Manage it in Discord with /premium. Payment methods include bKash, Nagad, Rocket and Upay."}}, {"@type": "Question", "name": "Where do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "Run /help in your server first \u2014 it explains every command. Still stuck? Join the support server at discord.gg/DDa43X24sY."}}]}</script>
-</head><body><header><div class="wrap"><nav>
-<a href="/" style="display:flex;align-items:center;gap:12px"><img data-img="logo" src="" alt="Vortexia logo"><span class="brand">Vortex<span>ia</span></span></a>
-<div class="links"><a class="hide" href="/#features">Features</a><a class="hide" href="/commands/">Commands</a><a class="hide" href="/#premium">Premium</a><a class="hide" href="/setup/">Setup</a><a class="hide" href="https://discord.gg/DDa43X24sY">Support</a><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia</a></div>
-</nav></div></header><main>
-<div class="hero"><div class="wrap"><div class="hero-grid">
-<div>
-<div><span class="pill">🍕 v5.7.13 · Core features free · Premium optional</span></div>
-<h1>Your server,<br><span class="grad">served hot.</span></h1>
-<p class="sub">One Discord bot for anti-nuke protection, automod, music, tickets, giveaways, levels, economy, Minecraft tools and AI — set up in minutes inside Discord. No dashboard, no login.</p>
-<div class="cta"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">🍕 Add Vortexia to Discord</a><a class="btn btn-ghost" href="/commands/">Browse 90+ Commands</a></div>
-<p class="trust">Trusted in <b>104 servers</b> · Setup with <b>/setup</b> · Help with <b>/help</b></p>
-<div class="stats">
-<div class="stat reveal"><div class="num" data-count="104">0</div><div class="lbl">Servers</div></div>
-<div class="stat reveal"><div class="num" data-count="90" data-suffix="+">0</div><div class="lbl">Commands</div></div>
-<div class="stat reveal"><div class="num">24/7</div><div class="lbl">Music & Voice</div></div>
-<div class="stat reveal"><div class="num">Free</div><div class="lbl">Core Features</div></div>
-</div></div>
-<div class="pizza-stage" aria-label="Animated 3D Vortexia pizza">
-<div class="glow-orb"></div><div id="pizza-fallback">🍕</div><canvas id="pizza3d"></canvas>
-<span class="orbit-chip oc1"><img class="real-ico" data-img="shield" src="" alt=""> Anti-Nuke</span><span class="orbit-chip oc2">🎵 Music 24/7</span>
-<span class="orbit-chip oc3">🎫 Tickets</span><span class="orbit-chip oc4">💰 /daily</span>
-</div></div>
-<img class="banner reveal" data-img="help-banner" src="" alt="Vortexia Help Center banner" loading="eager">
-</div></div>
-<svg class="drip" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs><path fill="url(#ch)" d="M0,0 H1440 V10 C1380,10 1370,44 1340,44 C1312,44 1314,12 1260,12 C1200,12 1196,34 1168,34 C1140,34 1144,10 1080,10 C1010,10 1006,50 972,50 C940,50 946,12 880,12 C820,12 812,30 786,30 C758,30 764,10 700,10 C630,10 626,42 594,42 C564,42 570,12 500,12 C440,12 434,26 408,26 C380,26 386,10 320,10 C250,10 246,48 214,48 C184,48 190,12 120,12 C70,12 60,32 34,32 C12,32 8,18 0,18 Z"/></svg>
-<div class="marquee" aria-hidden="true"><div class="track"><span class="chip">/help</span><span class="chip">/setup</span><span class="chip">/play</span><span class="chip">/automod panel</span><span class="chip">/ticket setup</span><span class="chip">/giveaway create</span><span class="chip">/rank</span><span class="chip">v daily</span><span class="chip">/welcome</span><span class="chip">/voicemaster setup</span><span class="chip">/ban</span><span class="chip">/premium</span><span class="chip">/notify</span><span class="chip">/reactionrole</span><span class="chip">/leaderboard</span><span class="chip">/mcstatus</span><span class="chip">/help</span><span class="chip">/setup</span><span class="chip">/play</span><span class="chip">/automod panel</span><span class="chip">/ticket setup</span><span class="chip">/giveaway create</span><span class="chip">/rank</span><span class="chip">v daily</span><span class="chip">/welcome</span><span class="chip">/voicemaster setup</span><span class="chip">/ban</span><span class="chip">/premium</span><span class="chip">/notify</span><span class="chip">/reactionrole</span><span class="chip">/leaderboard</span><span class="chip">/mcstatus</span></div></div>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vortexia","applicationCategory":"Discord Bot","operatingSystem":"Discord","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
 
-<section id="features"><div class="wrap">
-<h2 class="reveal">Everything your server needs,<br><span class="grad">nothing it doesn't.</span></h2>
-<p class="lead reveal">Real commands, no bloat. Click any command chip to copy it, then paste it in Discord.</p>
-<div class="grid"><article class="card reveal"><img data-img="antinuke-banner" src="" alt="Anti-Nuke banner" loading="lazy"><h3><img class="real-ico" data-img="shield" src="" alt=""> Anti-Nuke Protection</h3><p>Stops mass channel/role deletes, mass bans and rogue bots before they wreck your server — with whitelist, sensitivity tuning, alerts and incident logs.</p><span class="chip">/automod antinuke enable</span><span class="chip">/automod antinuke status</span></article><article class="card reveal"><img data-img="automod-banner" src="" alt="Automod banner" loading="lazy"><h3><img class="real-ico" data-img="spam" src="" alt=""> Smart Automod</h3><p>Spam, links, invites, bad words, caps and mention spam filtered automatically, with strikes and escalating punishments you control.</p><span class="chip">/automod panel</span><span class="chip">/strikes</span></article><article class="card reveal"><img class="real-ico big" data-img="music" src="" alt=""><h3>Music Player</h3><p>Fast Lavalink playback with queue, loop, shuffle, filters, lyrics, autoplay and 24/7 voice mode. Paste a link or type a song name.</p><span class="chip">/play</span></article><article class="card reveal"><img class="real-ico big" data-img="ticket" src="" alt=""><h3>Tickets</h3><p>Support panels with categories, claim, add/remove members, rename and clean transcripts — staff-friendly from day one.</p><span class="chip">/ticket setup</span><span class="chip">/ticketlist</span></article><article class="card reveal"><img class="real-ico big" data-img="giveaway" src="" alt=""><h3>Giveaways & Levels</h3><p>Giveaway panels with requirements and rerolls, plus XP levels, rank cards and leaderboards that keep members coming back.</p><span class="chip">/giveaway create</span><span class="chip">/rank</span></article><article class="card reveal"><img class="real-ico big" data-img="voice" src="" alt=""><h3>Welcome & Voice</h3><p>Welcome/goodbye panels with live preview, autorole, reaction roles and join-to-create VoiceMaster rooms.</p><span class="chip">/welcome</span><span class="chip">/voicemaster setup</span></article><article class="card reveal"><img class="real-ico big" data-img="money" src="" alt=""><h3>Economy & V-Game</h3><p>Daily coins, work, payments, leaderboards — plus hunt animals, gear, crates and battles in the V-Game. Virtual coins only.</p><span class="chip">v daily</span><span class="chip">v cash</span></article><article class="card reveal"><img class="real-ico big" data-img="ai" src="" alt=""><h3>AI & Utility</h3><p>Chat with Vortexia AI, media notify alerts, invite tracking, embed builder, Minecraft tools and 90+ commands in total.</p><span class="chip">/ai</span><span class="chip">/notify</span><span class="chip">/help</span></article></div>
-</div></section>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img data-img="logo" alt="Vortexia logo">VORTEXIA<span class="ver">v5.7.13</span></a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="commands/">Commands</a>
+      <a href="setup/">Setup</a>
+      <a href="#premium">Premium</a>
+      <a href="https://discord.gg/DDa43X24sY">Support</a>
+      <a class="btn btn-add" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia</a>
+    </nav>
+  </div>
+</header>
 
-<section id="how"><div class="wrap">
-<h2 class="reveal">Live in <span class="grad">3 steps</span></h2>
-<p class="lead reveal">No web dashboard. No website login. Everything happens inside Discord.</p>
-<div class="steps">
-<div class="step reveal"><div class="step-num">1</div><div><h3>Add Vortexia</h3><p>Click Add Vortexia, pick your server and approve the permissions. Administrator is not required.</p></div></div>
-<div class="step reveal"><div class="step-num">2</div><div><h3>Run <span class="chip">/setup</span></h3><p>A checklist shows what's ready — welcome, automod, anti-nuke, tickets, logs, levels — with the exact command for each fix.</p></div></div>
-<div class="step reveal"><div class="step-num">3</div><div><h3>Explore <span class="chip">/help</span></h3><p>Browse 90+ commands by category or look one up directly, e.g. <span class="chip">/help command:ban</span>. Full guide on the <a href="/setup/">setup page</a>.</p></div></div>
-</div></div></section>
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Online now · trusted in <span data-stat="servers">104</span> servers</p>
+      <h1>One bot.<br>Every feature.<br><span class="grad">Served hot.</span></h1>
+      <p class="sub">Vortexia guards your server from nukes and spam, then keeps it alive with music, tickets, giveaways, levels and economy — all set up in minutes, right inside Discord.</p>
+      <div class="cta-row">
+        <a class="btn btn-add big" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia — Free <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn ghost big" href="setup/">Setup Guide</a>
+      </div>
+      <p class="micro">Core features free · Premium optional · No dashboard, no login</p>
+      <div class="proof">
+        <div><strong data-stat="servers">104</strong><span>Servers</span></div>
+        <div><strong data-stat="users">20,557</strong><span>Users</span></div>
+        <div><strong><span data-count="90">90</span><em>+</em></strong><span>Commands</span></div>
+        <div><strong><span data-count="14">14</span></strong><span>Categories</span></div>
+        
+      </div>
+    </div>
+    <div class="pizza-stage">
+      <img class="pizza-fallback" data-img="pizza" alt="Vortexia pizza">
+      <canvas id="pizza3d" width="640" height="640" aria-label="Interactive 3D Vortexia pizza — drag or touch to spin"></canvas>
+      <div class="drag-hint" aria-hidden="true">Drag to spin</div>
+    </div>
+  </div>
+</section>
 
-<section id="premium" class="premium-luxury"><div class="wrap">
-<h2 class="reveal">Premium — <span class="grad">optional, never required</span></h2>
-<p class="lead reveal">The core bot is free forever. Premium adds convenience and boosts, managed in Discord with <span class="chip">/premium</span>. Pay with bKash · Nagad · Rocket · Upay.</p>
-<div class="tablewrap reveal"><table>
-<tr><th>Feature</th><th>Free</th><th class="prem"><img class="real-ico" data-img="premium" src="" alt=""> Premium</th></tr><tr><td>Anti-nuke, automod & moderation</td><td><span class=yes>✓ Included</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>Music, tickets & giveaways</td><td><span class=yes>✓ Included</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>Levels, economy & welcome tools</td><td><span class=yes>✓ Included</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>90+ commands</td><td><span class=yes>✓ Included</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>No-Prefix commands</td><td><span class=no>—</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>XP & economy boosts</td><td><span class=no>—</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>Bot Profile & Premium Card</td><td><span class=no>—</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr><tr><td>Support server help</td><td><span class=yes>✓ Included</span></td><td class="prem"><span class=yes>✓ Included</span></td></tr>
-</table></div>
-<div class="cta"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Start Free</a><a class="btn btn-ghost" href="https://discord.gg/DDa43X24sY">Ask About Premium</a></div>
-</div></section>
+<div class="strip" aria-hidden="true">
+  <div class="wrap"><span>Anti-Nuke</span><span>Automod</span><span>Music</span><span>Tickets</span><span>Giveaways</span><span>Levels</span><span>Economy</span><span>VoiceMaster</span><span>AI</span></div>
+</div>
 
-<section id="faq"><div class="wrap">
-<h2 class="reveal">Frequently asked <span class="grad">questions</span></h2>
-<p class="lead reveal">Quick answers. More help in the <a href="https://discord.gg/DDa43X24sY">support server</a>.</p>
-<div class="faq"><details class="reveal"><summary>Is Vortexia free?</summary><p>Yes. Core features are free — anti-nuke, automod, music, tickets, giveaways, levels and economy. Premium is optional and only adds extras like No-Prefix commands and XP & economy boosts.</p></details><details class="reveal"><summary>How do I set up Vortexia?</summary><p>Add Vortexia to your server, then run /setup in Discord. It shows a checklist of what is ready and the exact command to fix each item. Run /help to browse all 90+ commands.</p></details><details class="reveal"><summary>Is there a web dashboard or login?</summary><p>No. Vortexia has no dashboard and no website login — everything is set up inside Discord with /setup and /help. We never ask for your Discord password.</p></details><details class="reveal"><summary>Does Vortexia need Administrator permission?</summary><p>No. Vortexia only asks for the permissions each feature needs. You can review and adjust them when adding the bot.</p></details><details class="reveal"><summary>What does Premium add?</summary><p>Premium adds No-Prefix commands, XP & economy boosts, a Bot Profile and the Premium Card. Manage it in Discord with /premium. Payment methods include bKash, Nagad, Rocket and Upay.</p></details><details class="reveal"><summary>Where do I get help?</summary><p>Run /help in your server first — it explains every command. Still stuck? Join the support server at discord.gg/DDa43X24sY.</p></details></div>
-<div class="finalcta reveal"><img data-img="logo" src="" alt="Vortexia logo">
-<h2>Ready to serve your server hot? 🍕</h2>
-<p class="lead" style="margin-bottom:26px">Join 104 servers already running Vortexia. Free core, setup in minutes.</p>
-<div class="cta" style="margin-top:0"><a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia — Free</a><a class="btn btn-ghost" href="https://discord.gg/DDa43X24sY">Support Server</a></div></div>
-</div></section>
-</main><footer><div class="wrap"><div class="fgrid">
-<div><div class="fbrand"><img data-img="logo" src="" alt="Vortexia logo">Vortexia</div>
-<p class="fnote">The free all-in-one Discord bot — anti-nuke, automod, music, tickets, giveaways, levels, economy and AI. Your server, served hot 🍕</p></div>
-<div><h4>Product</h4><a href="/#features">Features</a><a href="/commands/">Commands</a><a href="/setup/">Setup Guide</a><a href="/#premium">Premium</a></div>
-<div><h4>Community</h4><a href="https://discord.gg/DDa43X24sY">Support Server</a><a href="https://www.youtube.com/@vortexiateam">YouTube</a><a href="https://www.tiktok.com/@vortexiateam">TikTok</a><a href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add to Discord</a></div>
-<div><h4>Legal</h4><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></div>
-</div><div class="copy"><span>© 2027 Vortexia · v5.7.13 · Not affiliated with Discord Inc.</span><span>Core features free · Premium optional</span></div>
-</div></footer>
-<a class="btn btn-primary sticky-cta" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia — Free 🍕</a>
-<script src="/assets/config.js"></script><script src="/assets/app.js"></script><script type="module" src="/assets/pizza3d.js"></script><script src="/assets/images.js"></script></body></html>
+<!-- SHOWCASE -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Everything in one bot</p>
+      <h2>Stop juggling <span class="grad">ten bots.</span></h2>
+      <p class="lead">Protection, engagement and utility in a single invite. These are Vortexia's real panels — exactly what you'll see in your server.</p>
+    </div>
+
+    <div class="showcase reveal">
+      <div class="shot"><img data-img="antinuke-banner" alt="Vortexia Anti-Nuke security panel banner" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Security</p>
+        <h3>Anti-Nuke that reacts before the damage spreads</h3>
+        <p>Mass channel deletes, role wipes, ban waves and webhook abuse are caught the moment they start — with alerts to your log channel and recovery tools to rebuild fast.</p>
+        <ul class="checks">
+          <li>Mass-action thresholds tuned per server</li>
+          <li>Safe report-only mode until you trust it</li>
+          <li>Whitelist for your trusted admins</li>
+        </ul>
+        <code>/automod antinuke enable</code>
+      </div>
+    </div>
+
+    <div class="showcase flip reveal">
+      <div class="shot"><img data-img="automod-banner" alt="Vortexia Automod panel banner" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Automod</p>
+        <h3>Spam, links and bad words — handled automatically</h3>
+        <p>Thirteen filter modules with escalating punishments. Set your rules once in the panel; Vortexia enforces them around the clock, even while you sleep.</p>
+        <ul class="checks">
+          <li>Word, link, invite, caps and mention filters</li>
+          <li>Strikes that escalate to timeout or ban</li>
+          <li>Per-channel, role and user exemptions</li>
+        </ul>
+        <code>/automod panel</code>
+      </div>
+    </div>
+
+    <div class="showcase reveal">
+      <div class="shot"><img data-img="help-banner" alt="Vortexia Help Center banner" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Help Center</p>
+        <h3>90+ commands, zero guesswork</h3>
+        <p>Every command lives in a clean category menu with usage and permission details. New members find what they need in seconds — no wiki, no dashboard, no login.</p>
+        <ul class="checks">
+          <li>14 categories, from moderation to Minecraft</li>
+          <li>Instant lookup for any single command</li>
+          <li>Private replies that never clutter your channels</li>
+        </ul>
+        <code>/help</code> <code>/help command:ban</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE GRID -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="bento">
+      <article class="card reveal"><div class="icon"><img data-img="icon-music" alt=""></div><h3>Music</h3><p>High-quality voice playback with queue, loop, shuffle and audio filters for every session.</p><code>/play</code></article>
+      <article class="card reveal"><div class="icon"><img data-img="icon-ticket" alt=""></div><h3>Tickets</h3><p>Private support channels with panels, claiming and full transcripts when a ticket closes.</p><code>/ticket setup</code></article>
+      <article class="card reveal"><div class="icon"><img data-img="icon-giveaway" alt=""></div><h3>Giveaways</h3><p>Launch a prize draw in thirty seconds, with requirements, rerolls and winner announcements.</p><code>/giveaway create</code></article>
+      <article class="card reveal"><div class="icon"><img data-img="icon-levels" alt=""></div><h3>Levels &amp; Economy</h3><p>XP ranks, V Cash, daily rewards, a shop and games that keep members coming back daily.</p><code>/daily</code> <code>/rank</code></article>
+      <article class="card reveal"><div class="icon"><img data-img="icon-voice" alt=""></div><h3>VoiceMaster</h3><p>Join-to-create temporary voice rooms that members control and that clean up after themselves.</p><code>/voicemaster setup</code></article>
+      <article class="card reveal"><div class="icon"><img data-img="icon-ai" alt=""></div><h3>AI &amp; Minecraft</h3><p>AI chat on mention, plus Minecraft server status, player profiles and utility tools.</p><code>/mcstatus</code></article>
+    </div>
+  </div>
+</section>
+
+<!-- COMMAND EXPLORER -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Command explorer</p>
+      <h2>Find your <span class="grad">first command</span></h2>
+      <p class="lead">Search a few favourites, click to copy, and paste straight into Discord.</p>
+    </div>
+    <div class="explorer reveal">
+      <label class="searchbar"><span aria-hidden="true">⌕</span><input id="cmdSearch" type="search" placeholder="Search commands… try “music” or “ban”" aria-label="Search commands"></label>
+      <div class="cmdchips" id="cmdChips"></div>
+      <p class="more"><a class="btn ghost" href="commands/">Browse all commands <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Live in two minutes</p>
+      <h2>Add. Setup. <span class="grad">Done.</span></h2>
+    </div>
+    <div class="step-grid">
+      <div class="step-card reveal"><div class="num">1</div><h3>Add Vortexia</h3><p>One click to invite. Vortexia asks only for the permissions its features need — Administrator is never required.</p></div>
+      <div class="step-card reveal"><div class="num">2</div><h3>Run <code>/setup</code></h3><p>A guided checklist shows what's ready and the exact command to fix anything missing. Nothing switches on without you.</p></div>
+      <div class="step-card reveal"><div class="num">3</div><h3>Explore <code>/help</code></h3><p>Browse fourteen categories or look up any command instantly. Your server is protected and ready for members.</p></div>
+    </div>
+    <p class="center" style="margin-top:36px"><a class="btn btn-add big" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia Now <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section id="premium" style="padding-top:0">
+  <div class="wrap">
+    <div class="premium-box reveal">
+      <div class="center">
+        <p class="eyebrow">Vortexia Premium</p>
+        <h2>Free core. <span class="grad">Premium power.</span></h2>
+        <p class="lead">Everything your server needs is free. Premium is for communities that want more speed, more style and zero friction.</p>
+      </div>
+      <div class="compare">
+        <div>
+          <h3>Free</h3>
+          <ul>
+            <li>Anti-nuke &amp; automod protection</li>
+            <li>Music, tickets &amp; giveaways</li>
+            <li>Levels, economy &amp; daily rewards</li>
+            <li>Welcome messages &amp; autorole</li>
+          </ul>
+        </div>
+        <div class="pro">
+          <span class="badge">PREMIUM</span>
+          <h3><img data-img="icon-premium" alt="">Premium</h3>
+          <ul>
+            <li><img data-img="icon-crown" alt="">No-Prefix commands</li>
+            <li><img data-img="icon-fire" alt="">XP &amp; economy boosts</li>
+            <li><img data-img="icon-diamond" alt="">Bot Profile &amp; Premium Card</li>
+            <li><img data-img="icon-star" alt="">Exclusive premium perks</li>
+          </ul>
+        </div>
+      </div>
+      <p class="center micro">Manage everything in Discord with <code>/premium</code> · bKash · Nagad · Rocket · Upay</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Before you <span class="grad">add it</span></h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Is Vortexia really free?</summary><p>Yes. The core — anti-nuke, automod, music, tickets, giveaways, levels and economy — is free. Premium is optional and only adds extras like No-Prefix commands and boosts.</p></details>
+      <details class="reveal"><summary>Is there a web dashboard?</summary><p>No dashboard and no website login. Everything is configured inside Discord with <code>/setup</code> and <code>/help</code>, and Vortexia will never ask for your Discord password.</p></details>
+      <details class="reveal"><summary>Does it need Administrator permission?</summary><p>No. Vortexia requests only the permissions each feature needs, and you can review every one of them on the invite screen before confirming.</p></details>
+      <details class="reveal"><summary>How fast can I set it up?</summary><p>About two minutes. Add the bot, run <code>/setup</code>, and follow the checklist — it points you to the exact command for anything still missing.</p></details>
+      <details class="reveal"><summary>Where do I get help?</summary><p>Run <code>/help</code> in your server for instant answers, watch the guides on <a href="https://www.youtube.com/@vortexiateam">YouTube</a>, or ask in the <a href="https://discord.gg/DDa43X24sY">support server</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final reveal">
+  <div class="wrap">
+    <img data-img="logo" alt="Vortexia logo">
+    <h2>Your server,<br><span class="grad">served hot.</span></h2>
+    <p class="lead">Join <span data-stat="servers">104</span> servers already running on Vortexia. Free to add, ready in minutes.</p>
+    <a class="btn btn-add big" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia — Free <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand"><img data-img="logo" alt="Vortexia logo">Vortexia</div>
+        <p class="fnote">The all-in-one Discord bot — anti-nuke, automod, music, tickets, giveaways, levels, economy and AI. Your server, served hot.</p>
+      </div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="commands/">Commands</a><a href="setup/">Setup Guide</a><a href="#premium">Premium</a></div>
+      <div><h4>Community</h4><a href="https://discord.gg/DDa43X24sY">Support Server</a><a href="https://www.youtube.com/@vortexiateam">YouTube</a><a href="https://www.tiktok.com/@vortexiateam">TikTok</a><a href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add to Discord</a></div>
+      <div><h4>Legal</h4><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Service</a></div>
+    </div>
+    <div class="copy"><span>© 2027 Vortexia · v5.7.13 · Not affiliated with Discord Inc.</span><span>Core features free · Premium optional</span></div>
+  </div>
+</footer>
+
+<a class="btn btn-add sticky-cta" href="https://discord.com/oauth2/authorize?client_id=1205185289627115670">Add Vortexia — Free</a>
+<script src="assets/pizza3d.js" defer></script>
+<script src="assets/images.js"></script><script src="assets/app.js" defer></script>
+</body>
+</html>
