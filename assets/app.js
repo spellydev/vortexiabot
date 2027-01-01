@@ -31,7 +31,7 @@
   function loadStats() {
     fetch('/stats.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
-        var fresh = d && typeof d.updated === 'number' && (Date.now() - d.updated) < 3600000;
+        var fresh = d && typeof d.updated === 'number' && (Date.now() - d.updated) < 86400000;
         document.querySelectorAll('[data-stat]').forEach(function (el) {
           var v = fresh ? d[el.dataset.stat] : null;
           el.textContent = (typeof v === 'number' && v > 0) ? v.toLocaleString('en-US') : '—';
@@ -42,9 +42,9 @@
         if(upd&&fresh) upd.textContent='Last updated '+new Date(d.updated).toLocaleTimeString()+' · live from the bot';
         function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
         var gr=document.getElementById('guildRow');
-        if(gr&&fresh&&Array.isArray(d.guilds)) gr.innerHTML=d.guilds.slice(0,24).map(function(g){return '<div class="guild-chip">'+(g.icon?'<img loading="lazy" src="'+esc(g.icon)+'" alt="">':'')+'<b>'+esc(g.name)+'</b><small>'+Number(g.members||0).toLocaleString()+' members</small></div>'}).join('');
+        if(gr&&fresh&&Array.isArray(d.guilds)) gr.innerHTML=d.guilds.slice(0,40).concat(d.guilds.slice(0,40)).map(function(g){return '<div class="guild-chip">'+(g.icon?'<img loading="lazy" src="'+esc(g.icon)+'" alt="">':'')+'<b>'+esc(g.name)+'</b><small>'+Number(g.members||0).toLocaleString()+' members</small></div>'}).join('');
         var pr=document.getElementById('peopleRow');
-        if(pr&&fresh&&Array.isArray(d.people)) pr.innerHTML=d.people.slice(0,24).map(function(u){return '<div class="person-chip">'+(u.avatar?'<img loading="lazy" src="'+esc(u.avatar)+'" alt="">':'')+'<b>'+esc(u.name)+'</b><small>Level '+Number(u.level||0)+'</small></div>'}).join('');
+        if(pr&&fresh&&Array.isArray(d.people)) pr.innerHTML=d.people.slice(0,40).concat(d.people.slice(0,40)).map(function(u){return '<div class="person-chip">'+(u.avatar?'<img loading="lazy" src="'+esc(u.avatar)+'" alt="">':'')+'<b>'+esc(u.name)+'</b><small>Level '+Number(u.level||0)+'</small></div>'}).join('');
       }).catch(function () {});
   }
   loadStats(); setInterval(loadStats, 60000);

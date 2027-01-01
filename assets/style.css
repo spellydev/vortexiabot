@@ -326,3 +326,5 @@ section{padding:clamp(44px,6vw,84px) 0}
  .links{gap:12px}.links .btn{padding:10px 15px;font-size:14px}
  .showcase{gap:20px;margin-bottom:44px}
 }
+
+.showcase-row{display:flex;gap:12px;overflow:hidden;animation:marquee 60s linear infinite;width:max-content;max-width:none}.showcase-row:hover{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.guild-chip,.person-chip{flex:0 0 auto}
