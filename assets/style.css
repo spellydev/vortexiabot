@@ -269,3 +269,28 @@ main section .wrap>.lead{margin:0 auto 40px;text-align:center}
  .reveal{opacity:1;transform:none}
  html{scroll-behavior:auto}
 }
+
+/* ---------- polish fixes: no empty images, no overlap, mobile-first ---------- */
+img[data-img]{background:rgba(255,140,0,.06)}
+.brand img,.fbrand img,.final img{background:#1d1712}
+@media(max-width:1020px){
+ .links a:not(.btn){display:none}
+ .links a[href="commands/"],.links a[href="../commands/"]{display:inline-flex}
+ .hero{padding-top:34px}
+ .pizza-stage{max-width:400px}
+}
+@media(max-width:640px){
+ h1{font-size:40px}
+ .hero .sub{font-size:16.5px}
+ .proof{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;text-align:left}
+ .pizza-stage{max-width:330px;margin-top:6px}
+ .drag-hint{bottom:-8px}
+ .strip{display:none}
+ .sticky-cta{display:none!important}
+ footer{padding-bottom:56px}
+ .showcase{margin-bottom:48px}
+ .card,.step-card{padding:24px}
+ .compare>div{padding:24px}
+ .searchbar{padding-left:16px}
+ section{padding:52px 0}
+}
